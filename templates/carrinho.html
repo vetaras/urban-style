@@ -25,15 +25,38 @@
         <section class="produtos">
 
             {% if carrinho %}
-                {% for produto in carrinho %}
-                    <div class="produto">
-                        <h3>{{ produto.nome }}</h3>
-                        <p>Categoria: {{ produto.categoria }}</p>
-                        <p>Preço: R$ {{ "%.2f"|format(produto.preco) }}</p>
 
-                        <form action="{{ url_for('remover_carrinho', produto_id=produto.id) }}" method="POST">
+                {% for item in carrinho %}
+                    <div class="produto">
+
+                        <h3>{{ item.produto.nome }}</h3>
+
+                        <p>Categoria: {{ item.produto.categoria }}</p>
+
+                        <p>Preço unitário: R$ {{ "%.2f"|format(item.produto.preco) }}</p>
+
+                        <p>Quantidade:</p>
+
+                        <div class="quantidade-controle">
+
+                            <form action="{{ url_for('alterar_quantidade', produto_id=item.produto.id, acao='diminuir') }}" method="POST">
+                                <button type="submit">-</button>
+                            </form>
+
+                            <span>{{ item.quantidade }}</span>
+
+                            <form action="{{ url_for('alterar_quantidade', produto_id=item.produto.id, acao='aumentar') }}" method="POST">
+                                <button type="submit">+</button>
+                            </form>
+
+                        </div>
+
+                        <p>Subtotal: R$ {{ "%.2f"|format(item.subtotal) }}</p>
+
+                        <form action="{{ url_for('remover_carrinho', produto_id=item.produto.id) }}" method="POST">
                             <button type="submit">Remover</button>
                         </form>
+
                     </div>
                 {% endfor %}
 
@@ -42,7 +65,9 @@
                 </div>
 
             {% else %}
+
                 <p>Seu carrinho está vazio!</p>
+
             {% endif %}
 
         </section>

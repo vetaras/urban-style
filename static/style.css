@@ -6,135 +6,136 @@
 }
 
 body {
-    background-color: #111;
-    color: white;
     font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
 }
 
 header {
-    background-color: #000;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background-color: #111;
+    color: white;
+    padding: 25px;
+    text-align: center;
 }
 
 header h1 {
-    color: #c8f169;
-    font-size: 25px;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
 }
 
 nav a:hover {
-    color: #c8f169;
-}
-
-.banner {
-    min-height: 450px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-    background: linear-gradient(135deg, #222, #444);
-}
-
-.banner h2 {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.banner p {
-    color: #ccc;
-    font-size: 18px;
-    margin-bottom: 30px;
-}
-
-.botao {
-    background-color: #c8f169;
-    color: #111;
-    padding: 15px 30px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-}
-
-.botao:hover {
-    background-color: white;
-}
-
-footer {
-    background-color: #000;
-    padding: 25px;
-    text-align: center;
     color: #aaa;
 }
 
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
 
-main > h2 {
+h2 {
     text-align: center;
-    margin: 40px 0;
-    font-size: 32px;
-    color: #c8f169;
+    margin-bottom: 30px;
+}
+
+.banner {
+    background-color: #222;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.banner h2 {
+    font-size: 40px;
+}
+
+.banner p {
+    margin-bottom: 25px;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #111;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.banner .botao {
+    background-color: white;
+    color: #111;
+}
+
+.botao:hover {
+    opacity: 0.8;
 }
 
 .produtos {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
-    padding: 30px 8%;
 }
 
 .produto {
-    background-color: #222;
+    background-color: white;
     padding: 25px;
+    width: 250px;
     border-radius: 10px;
     text-align: center;
-    border: 1px solid #444;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 .produto h3 {
-    color: #c8f169;
     margin-bottom: 15px;
 }
 
 .produto p {
-    margin-bottom: 12px;
-    color: #ccc;
+    margin: 10px 0;
 }
 
-.produto button {
-    background-color: #c8f169;
-    color: #111;
+button {
+    background-color: #111;
+    color: white;
     border: none;
-    padding: 12px 18px;
+    padding: 10px 18px;
     border-radius: 5px;
-    font-weight: bold;
     cursor: pointer;
 }
 
-.produto button:hover {
-    background-color: white;
+button:hover {
+    background-color: #444;
 }
 
-@media (max-width: 900px) {
-    .produtos {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.quantidade-controle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
 }
 
-@media (max-width: 600px) {
-    .produtos {
-        grid-template-columns: 1fr;
-    }
+.quantidade-controle button {
+    min-width: 35px;
+}
+
+.quantidade-controle span {
+    font-weight: bold;
+}
+
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
 }
